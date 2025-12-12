@@ -1,0 +1,6 @@
+nest g module offers
+nest g service offers
+nest g controller offers
+nest g class offers/entities/offers.entity --no-spec
+nest g class offers/dto/create-offers.dto --no-spec
+nest g class offers/dto/update-offers.dto --no-spec

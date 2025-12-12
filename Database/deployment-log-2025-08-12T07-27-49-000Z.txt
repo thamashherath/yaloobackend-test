@@ -1,0 +1,102 @@
+2025-08-12T07:27:48.782Z: Testing database connection...
+2025-08-12T07:27:48.832Z: ✓ Database connection successful!
+2025-08-12T07:27:48.832Z: 
+🚀 Starting Gift Card Database Deployment
+2025-08-12T07:27:48.832Z: Total databases to deploy: 8
+2025-08-12T07:27:48.832Z: 
+============================================================
+2025-08-12T07:27:48.832Z: Deploying: Main giftcard database
+2025-08-12T07:27:48.833Z: Database: enig_giftcard
+2025-08-12T07:27:48.833Z: File: enig_giftcard.sql
+2025-08-12T07:27:48.833Z: ============================================================
+2025-08-12T07:27:48.833Z: Creating database: enig_giftcard
+2025-08-12T07:27:48.916Z: ✓ Database 'enig_giftcard' created/verified
+2025-08-12T07:27:48.916Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard.sql
+2025-08-12T07:27:48.920Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.920Z: SQL Error near: USE `enig_giftcard`...
+2025-08-12T07:27:48.920Z: 
+============================================================
+2025-08-12T07:27:48.920Z: Deploying: Admin service database
+2025-08-12T07:27:48.920Z: Database: enig_giftcard_admin
+2025-08-12T07:27:48.920Z: File: enig_giftcard_admin.sql
+2025-08-12T07:27:48.920Z: ============================================================
+2025-08-12T07:27:48.920Z: Creating database: enig_giftcard_admin
+2025-08-12T07:27:48.926Z: ✓ Database 'enig_giftcard_admin' created/verified
+2025-08-12T07:27:48.926Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_admin.sql
+2025-08-12T07:27:48.928Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_admin.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.928Z: SQL Error near: USE `enig_giftcard_admin`...
+2025-08-12T07:27:48.928Z: 
+============================================================
+2025-08-12T07:27:48.929Z: Deploying: User service database
+2025-08-12T07:27:48.929Z: Database: enig_giftcard_user
+2025-08-12T07:27:48.929Z: File: enig_giftcard_user.sql
+2025-08-12T07:27:48.929Z: ============================================================
+2025-08-12T07:27:48.929Z: Creating database: enig_giftcard_user
+2025-08-12T07:27:48.936Z: ✓ Database 'enig_giftcard_user' created/verified
+2025-08-12T07:27:48.936Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_user.sql
+2025-08-12T07:27:48.939Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_user.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.939Z: SQL Error near: USE `enig_giftcard_user`...
+2025-08-12T07:27:48.939Z: 
+============================================================
+2025-08-12T07:27:48.939Z: Deploying: Merchant service database
+2025-08-12T07:27:48.939Z: Database: enig_giftcard_merchant
+2025-08-12T07:27:48.939Z: File: enig_giftcard_merchant.sql
+2025-08-12T07:27:48.939Z: ============================================================
+2025-08-12T07:27:48.939Z: Creating database: enig_giftcard_merchant
+2025-08-12T07:27:48.945Z: ✓ Database 'enig_giftcard_merchant' created/verified
+2025-08-12T07:27:48.946Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_merchant.sql
+2025-08-12T07:27:48.947Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_merchant.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.947Z: SQL Error near: USE `enig_giftcard_merchant`...
+2025-08-12T07:27:48.947Z: 
+============================================================
+2025-08-12T07:27:48.947Z: Deploying: Transaction service database
+2025-08-12T07:27:48.947Z: Database: enig_giftcard_transactions
+2025-08-12T07:27:48.947Z: File: enig_giftcard_transactions.sql
+2025-08-12T07:27:48.948Z: ============================================================
+2025-08-12T07:27:48.948Z: Creating database: enig_giftcard_transactions
+2025-08-12T07:27:48.954Z: ✓ Database 'enig_giftcard_transactions' created/verified
+2025-08-12T07:27:48.954Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_transactions.sql
+2025-08-12T07:27:48.957Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_transactions.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.957Z: SQL Error near: USE `enig_giftcard_transactions`...
+2025-08-12T07:27:48.958Z: 
+============================================================
+2025-08-12T07:27:48.958Z: Deploying: Notification service database
+2025-08-12T07:27:48.958Z: Database: enig_giftcard_notifications
+2025-08-12T07:27:48.958Z: File: enig_giftcard_notifications.sql
+2025-08-12T07:27:48.958Z: ============================================================
+2025-08-12T07:27:48.958Z: Creating database: enig_giftcard_notifications
+2025-08-12T07:27:48.970Z: ✓ Database 'enig_giftcard_notifications' created/verified
+2025-08-12T07:27:48.970Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_notifications.sql
+2025-08-12T07:27:48.975Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_notifications.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.975Z: SQL Error near: USE `enig_giftcard_notifications`...
+2025-08-12T07:27:48.975Z: 
+============================================================
+2025-08-12T07:27:48.975Z: Deploying: Complaint service database
+2025-08-12T07:27:48.976Z: Database: enig_giftcard_complaint
+2025-08-12T07:27:48.976Z: File: enig_giftcard_complaint.sql
+2025-08-12T07:27:48.976Z: ============================================================
+2025-08-12T07:27:48.976Z: Creating database: enig_giftcard_complaint
+2025-08-12T07:27:48.984Z: ✓ Database 'enig_giftcard_complaint' created/verified
+2025-08-12T07:27:48.984Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_complaint.sql
+2025-08-12T07:27:48.988Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_complaint.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.988Z: SQL Error near: USE `enig_giftcard_complaint`...
+2025-08-12T07:27:48.988Z: 
+============================================================
+2025-08-12T07:27:48.988Z: Deploying: Log service database
+2025-08-12T07:27:48.989Z: Database: enig_giftcard_logs
+2025-08-12T07:27:48.989Z: File: enig_giftcard_logs.sql
+2025-08-12T07:27:48.989Z: ============================================================
+2025-08-12T07:27:48.989Z: Creating database: enig_giftcard_logs
+2025-08-12T07:27:48.995Z: ✓ Database 'enig_giftcard_logs' created/verified
+2025-08-12T07:27:48.995Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_logs.sql
+2025-08-12T07:27:48.999Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_logs.sql': This command is not supported in the prepared statement protocol yet
+2025-08-12T07:27:48.999Z: SQL Error near: USE `enig_giftcard_logs`...
+2025-08-12T07:27:48.999Z: 
+============================================================
+2025-08-12T07:27:48.999Z: 🎯 DEPLOYMENT SUMMARY
+2025-08-12T07:27:48.999Z: ============================================================
+2025-08-12T07:27:48.999Z: ✓ Successful deployments: 0
+2025-08-12T07:27:49.000Z: ✗ Failed deployments: 8
+2025-08-12T07:27:49.000Z: Failed databases: enig_giftcard, enig_giftcard_admin, enig_giftcard_user, enig_giftcard_merchant, enig_giftcard_transactions, enig_giftcard_notifications, enig_giftcard_complaint, enig_giftcard_logs
+2025-08-12T07:27:49.000Z: Total databases processed: 8
+2025-08-12T07:27:49.000Z: ============================================================

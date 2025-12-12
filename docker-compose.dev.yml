@@ -1,0 +1,223 @@
+services:
+  # Database (internal only)
+  mysql:
+    image: mysql:8.0  # Official MySQL image
+    environment:
+      MYSQL_ROOT_PASSWORD: root  # Root password
+      MYSQL_DATABASE: enig_giftcard_admin  # Default database
+    volumes:
+      - mysql-data:/var/lib/mysql  # Persistent data volume
+      - ./Database/enig_giftcard_all.sql:/docker-entrypoint-initdb.d/init.sql  # Initial SQL script
+    ports:
+      - "3307:3306"  # MySQL standard port
+    networks:
+      - internal-network  # Only accessible internally
+      - app-network
+    restart: unless-stopped
+
+  # Redis (internal only)
+  redis:
+    image: redis:6-alpine  # Official Redis image
+    expose:
+      - "6379"  # Redis standard port
+    networks:
+      - internal-network  # Only accessible internally
+    restart: unless-stopped
+  
+  log-service:
+    build:
+      context: ./log-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./log-service/.env
+    expose:
+      - "${LOG_SERVICE_TCP_PORT}"
+      - "${LOG_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      - app-network
+    restart: unless-stopped
+  
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./notification-service/.env
+    expose:
+      - "${NOTIFICATION_SERVICE_TCP_PORT}"
+      - "${NOTIFICATION_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    restart: unless-stopped
+
+  # Microservices (TCP communication)
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./auth-service/.env
+    expose:
+      - "${AUTH_SERVICE_TCP_PORT}"
+      - "${AUTH_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      - app-network      # Allow external access for email
+    restart: unless-stopped
+  admin-service:
+    build:
+      context: ./admin-service  # Build from service directory
+      dockerfile: Dockerfile.dev  # Use development Dockerfile
+    env_file:
+      - ./admin-service/.env  # Load environment variables
+    expose:
+      - "${ADMIN_SERVICE_TCP_PORT}"  # Expose port defined in .env
+      - "${ADMIN_SERVICE_HTTP_PORT}"  # Expose HTTP port defined in .env
+    networks:
+      - internal-network  # Only accessible internally
+      - app-network      # Allow external access for email
+    depends_on:
+      - log-service
+      - notification-service
+    restart: unless-stopped
+
+  complaint-service:
+    build:
+      context: ./complaint-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./complaint-service/.env
+    expose:
+      - "${COMPLAINT_SERVICE_TCP_PORT}"
+      - "${COMPLAINT_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    depends_on:
+      - log-service
+    restart: unless-stopped
+
+  giftcard-service:
+    build:
+      context: ./giftcard-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./giftcard-service/.env
+    expose:
+      - "${GIFT_CARD_SERVICE_TCP_PORT}"
+      - "${GIFT_CARD_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    depends_on:
+      - log-service
+      - notification-service
+      - merchant-service
+    restart: unless-stopped
+
+  merchant-service:
+    build:
+      context: ./merchant-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./merchant-service/.env
+    expose:
+      - "${MERCHANT_SERVICE_TCP_PORT}"
+      - "${MERCHANT_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    depends_on:
+      - log-service
+      # - notification-service
+      # - giftcard-service
+    restart: unless-stopped
+
+
+
+  transaction-service:
+    build:
+      context: ./transaction-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./transaction-service/.env
+    expose:
+      - "${TRANSACTION_SERVICE_TCP_PORT}"
+      - "${TRANSACTION_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    depends_on:
+      - giftcard-service
+      - log-service
+      - merchant-service
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./user-service/.env
+    expose:
+      - "${USER_SERVICE_TCP_PORT}"
+      - "${USER_SERVICE_HTTP_PORT}"
+    networks:
+      - internal-network
+      # - app-network
+    depends_on:
+      - log-service
+      # - notification-service
+      - giftcard-service
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy (Single Entry Point)
+  nginx:
+    build:
+      context: ./nginx  # Build from nginx directory
+    ports:
+      - "80:80"         # Expose HTTP port
+      - "443:443"       # Expose HTTPS port
+    volumes:
+      - ./ssl-certs:/etc/nginx/certs  # Mount SSL certificates
+      - ./nginx/stream-conf.d/:/etc/nginx/stream-conf.d/  # Mount stream configs
+      - ./nginx/index.html:/etc/nginx/html/api/index.html  # Mount API documentation
+    depends_on:         # Ensure these services start first
+      - admin-service
+      - auth-service
+      - complaint-service
+      - giftcard-service
+      - log-service
+      - merchant-service
+      - notification-service
+      - transaction-service
+      - user-service
+      - mysql
+    networks:
+      - app-network     # Public-facing network
+      - internal-network  # Private internal network
+    restart: unless-stopped  # Auto-restart policy
+
+  # API Gateway (TCP communication with Nginx)
+  # api-gateway:
+  #   build:
+  #     context: ./api-gateway
+  #     dockerfile: Dockerfile.dev
+  #   expose:
+  #     - 8080
+  #   networks:
+  #     - app-network
+  #     - internal-network
+  #   restart: unless-stopped
+
+volumes:
+  mysql-data:  # Persistent volume for MySQL data
+  ssl-certs:   # Volume for SSL certificates
+
+networks:
+  app-network:    # Public-facing network
+    driver: bridge  # Default bridge network
+  internal-network:  # Private internal network
+    internal: true   # Not accessible from outside

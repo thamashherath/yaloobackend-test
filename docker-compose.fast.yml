@@ -1,0 +1,184 @@
+services:
+  # Database and Redis first (no build required)
+  mysql:
+    image: mysql:8.0
+    env_file:
+      - ./Database/.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./Database/enig_giftcard_all.sql:/docker-entrypoint-initdb.d/init.sql
+    expose:
+      - "3306"
+    networks:
+      - internal-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:6-alpine
+    expose:
+      - "6379"
+    networks:
+      - internal-network
+    restart: unless-stopped
+
+  # Build services in parallel
+  admin-service:
+    build:
+      context: ./admin-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./admin-service/.env
+    expose:
+      - "${ADMIN_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+      - app-network      # Allow external access for email
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  complaint-service:
+    build:
+      context: ./complaint-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./complaint-service/.env
+    expose:
+      - "${COMPLAINT_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  giftcard-service:
+    build:
+      context: ./giftcard-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./giftcard-service/.env
+    expose:
+      - "${GIFT_CARD_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  log-service:
+    build:
+      context: ./log-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./log-service/.env
+    expose:
+      - "${LOG_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  merchant-service:
+    build:
+      context: ./merchant-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./merchant-service/.env
+    expose:
+      - "${MERCHANT_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./notification-service/.env
+    expose:
+      - "${NOTIFICATION_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  transaction-service:
+    build:
+      context: ./transaction-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./transaction-service/.env
+    expose:
+      - "${TRANSACTION_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./user-service/.env
+    expose:
+      - "${USER_SERVICE_TCP_PORT}"
+    networks:
+      - internal-network
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+
+  # Nginx last (depends on all services)
+  nginx:
+    build:
+      context: ./nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ssl-certs:/etc/nginx/certs
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/stream-conf.d/:/etc/nginx/stream-conf.d/
+    depends_on:
+      - admin-service
+      - complaint-service
+      - giftcard-service
+      - log-service
+      - merchant-service
+      - notification-service
+      - transaction-service
+      - user-service
+    networks:
+      - app-network
+      - internal-network
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  ssl-certs:
+
+networks:
+  app-network:
+    driver: bridge
+  internal-network:
+    internal: true

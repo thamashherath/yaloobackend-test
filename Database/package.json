@@ -1,0 +1,24 @@
+{
+  "name": "giftcard-database-deployer",
+  "version": "1.0.0",
+  "description": "Database deployment tool for Gift Card Application",
+  "main": "deploy.js",
+  "scripts": {
+    "deploy": "node deploy.js",
+    "deploy:interactive": "node deploy.js --interactive",
+    "help": "node deploy.js --help"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "database",
+    "deployment",
+    "mysql",
+    "giftcard"
+  ],
+  "author": "",
+  "license": "ISC"
+}

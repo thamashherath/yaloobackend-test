@@ -1,0 +1,109 @@
+2025-08-12T07:31:12.914Z: Testing database connection...
+2025-08-12T07:31:12.957Z: ✓ Database connection successful!
+2025-08-12T07:31:12.958Z: 
+🚀 Starting Gift Card Database Deployment
+2025-08-12T07:31:12.958Z: Total databases to deploy: 8
+2025-08-12T07:31:12.958Z: 
+============================================================
+2025-08-12T07:31:12.958Z: Deploying: Main giftcard database
+2025-08-12T07:31:12.958Z: Database: enig_giftcard
+2025-08-12T07:31:12.958Z: File: enig_giftcard.sql
+2025-08-12T07:31:12.959Z: ============================================================
+2025-08-12T07:31:12.959Z: Creating database: enig_giftcard
+2025-08-12T07:31:12.963Z: ✓ Database 'enig_giftcard' created/verified
+2025-08-12T07:31:12.964Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard.sql
+2025-08-12T07:31:12.967Z: Switched to database: enig_giftcard
+2025-08-12T07:31:12.967Z: Executing SQL for database: enig_giftcard
+2025-08-12T07:31:13.268Z: ✓ Successfully executed SQL for: enig_giftcard
+2025-08-12T07:31:13.268Z: 
+============================================================
+2025-08-12T07:31:13.269Z: Deploying: Admin service database
+2025-08-12T07:31:13.269Z: Database: enig_giftcard_admin
+2025-08-12T07:31:13.269Z: File: enig_giftcard_admin.sql
+2025-08-12T07:31:13.269Z: ============================================================
+2025-08-12T07:31:13.269Z: Creating database: enig_giftcard_admin
+2025-08-12T07:31:13.270Z: ✓ Database 'enig_giftcard_admin' created/verified
+2025-08-12T07:31:13.270Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_admin.sql
+2025-08-12T07:31:13.271Z: Switched to database: enig_giftcard_admin
+2025-08-12T07:31:13.271Z: Executing SQL for database: enig_giftcard_admin
+2025-08-12T07:31:13.297Z: ✓ Successfully executed SQL for: enig_giftcard_admin
+2025-08-12T07:31:13.297Z: 
+============================================================
+2025-08-12T07:31:13.297Z: Deploying: User service database
+2025-08-12T07:31:13.297Z: Database: enig_giftcard_user
+2025-08-12T07:31:13.297Z: File: enig_giftcard_user.sql
+2025-08-12T07:31:13.297Z: ============================================================
+2025-08-12T07:31:13.298Z: Creating database: enig_giftcard_user
+2025-08-12T07:31:13.299Z: ✓ Database 'enig_giftcard_user' created/verified
+2025-08-12T07:31:13.299Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_user.sql
+2025-08-12T07:31:13.301Z: Switched to database: enig_giftcard_user
+2025-08-12T07:31:13.301Z: Executing SQL for database: enig_giftcard_user
+2025-08-12T07:31:13.605Z: ✓ Successfully executed SQL for: enig_giftcard_user
+2025-08-12T07:31:13.605Z: 
+============================================================
+2025-08-12T07:31:13.606Z: Deploying: Merchant service database
+2025-08-12T07:31:13.606Z: Database: enig_giftcard_merchant
+2025-08-12T07:31:13.606Z: File: enig_giftcard_merchant.sql
+2025-08-12T07:31:13.606Z: ============================================================
+2025-08-12T07:31:13.606Z: Creating database: enig_giftcard_merchant
+2025-08-12T07:31:13.608Z: ✓ Database 'enig_giftcard_merchant' created/verified
+2025-08-12T07:31:13.608Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_merchant.sql
+2025-08-12T07:31:13.610Z: Switched to database: enig_giftcard_merchant
+2025-08-12T07:31:13.610Z: Executing SQL for database: enig_giftcard_merchant
+2025-08-12T07:31:14.144Z: ✓ Successfully executed SQL for: enig_giftcard_merchant
+2025-08-12T07:31:14.144Z: 
+============================================================
+2025-08-12T07:31:14.144Z: Deploying: Transaction service database
+2025-08-12T07:31:14.144Z: Database: enig_giftcard_transactions
+2025-08-12T07:31:14.144Z: File: enig_giftcard_transactions.sql
+2025-08-12T07:31:14.144Z: ============================================================
+2025-08-12T07:31:14.144Z: Creating database: enig_giftcard_transactions
+2025-08-12T07:31:14.146Z: ✓ Database 'enig_giftcard_transactions' created/verified
+2025-08-12T07:31:14.146Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_transactions.sql
+2025-08-12T07:31:14.146Z: Switched to database: enig_giftcard_transactions
+2025-08-12T07:31:14.147Z: Executing SQL for database: enig_giftcard_transactions
+2025-08-12T07:31:14.280Z: ✓ Successfully executed SQL for: enig_giftcard_transactions
+2025-08-12T07:31:14.281Z: 
+============================================================
+2025-08-12T07:31:14.281Z: Deploying: Notification service database
+2025-08-12T07:31:14.281Z: Database: enig_giftcard_notifications
+2025-08-12T07:31:14.281Z: File: enig_giftcard_notifications.sql
+2025-08-12T07:31:14.281Z: ============================================================
+2025-08-12T07:31:14.281Z: Creating database: enig_giftcard_notifications
+2025-08-12T07:31:14.283Z: ✓ Database 'enig_giftcard_notifications' created/verified
+2025-08-12T07:31:14.283Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_notifications.sql
+2025-08-12T07:31:14.285Z: Switched to database: enig_giftcard_notifications
+2025-08-12T07:31:14.285Z: Executing SQL for database: enig_giftcard_notifications
+2025-08-12T07:31:14.430Z: ✓ Successfully executed SQL for: enig_giftcard_notifications
+2025-08-12T07:31:14.430Z: 
+============================================================
+2025-08-12T07:31:14.430Z: Deploying: Complaint service database
+2025-08-12T07:31:14.430Z: Database: enig_giftcard_complaint
+2025-08-12T07:31:14.430Z: File: enig_giftcard_complaint.sql
+2025-08-12T07:31:14.431Z: ============================================================
+2025-08-12T07:31:14.431Z: Creating database: enig_giftcard_complaint
+2025-08-12T07:31:14.432Z: ✓ Database 'enig_giftcard_complaint' created/verified
+2025-08-12T07:31:14.432Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_complaint.sql
+2025-08-12T07:31:14.433Z: Switched to database: enig_giftcard_complaint
+2025-08-12T07:31:14.433Z: Executing SQL for database: enig_giftcard_complaint
+2025-08-12T07:31:14.597Z: ✓ Successfully executed SQL for: enig_giftcard_complaint
+2025-08-12T07:31:14.597Z: 
+============================================================
+2025-08-12T07:31:14.597Z: Deploying: Log service database
+2025-08-12T07:31:14.598Z: Database: enig_giftcard_logs
+2025-08-12T07:31:14.598Z: File: enig_giftcard_logs.sql
+2025-08-12T07:31:14.598Z: ============================================================
+2025-08-12T07:31:14.598Z: Creating database: enig_giftcard_logs
+2025-08-12T07:31:14.599Z: ✓ Database 'enig_giftcard_logs' created/verified
+2025-08-12T07:31:14.599Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_logs.sql
+2025-08-12T07:31:14.600Z: Switched to database: enig_giftcard_logs
+2025-08-12T07:31:14.601Z: Executing SQL for database: enig_giftcard_logs
+2025-08-12T07:31:14.785Z: ✓ Successfully executed SQL for: enig_giftcard_logs
+2025-08-12T07:31:14.785Z: 
+============================================================
+2025-08-12T07:31:14.786Z: 🎯 DEPLOYMENT SUMMARY
+2025-08-12T07:31:14.786Z: ============================================================
+2025-08-12T07:31:14.786Z: ✓ Successful deployments: 8
+2025-08-12T07:31:14.786Z: ✗ Failed deployments: 0
+2025-08-12T07:31:14.786Z: Total databases processed: 8
+2025-08-12T07:31:14.786Z: ============================================================

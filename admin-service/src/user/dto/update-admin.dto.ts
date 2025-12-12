@@ -1,0 +1,24 @@
+import { IsEmail, IsNumber, IsString, MinLength } from 'class-validator';
+
+export class UpdateAdminDto {
+  @IsString()
+  first_name: string;
+
+  @IsString()
+  last_name: string;
+
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  password: string;
+
+  @IsString()
+  role: string;
+
+  @IsString()
+  mobile_number: string;
+
+  @IsString()
+  permissions: string;
+}

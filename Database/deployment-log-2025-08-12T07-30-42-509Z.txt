@@ -1,0 +1,238 @@
+2025-08-12T07:30:42.381Z: Testing database connection...
+2025-08-12T07:30:42.447Z: ✓ Database connection successful!
+2025-08-12T07:30:42.447Z: 
+🚀 Starting Gift Card Database Deployment
+2025-08-12T07:30:42.447Z: Total databases to deploy: 8
+2025-08-12T07:30:42.448Z: 
+============================================================
+2025-08-12T07:30:42.448Z: Deploying: Main giftcard database
+2025-08-12T07:30:42.448Z: Database: enig_giftcard
+2025-08-12T07:30:42.448Z: File: enig_giftcard.sql
+2025-08-12T07:30:42.448Z: ============================================================
+2025-08-12T07:30:42.449Z: Creating database: enig_giftcard
+2025-08-12T07:30:42.452Z: ✓ Database 'enig_giftcard' created/verified
+2025-08-12T07:30:42.452Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard.sql
+2025-08-12T07:30:42.454Z: Switched to database: enig_giftcard
+2025-08-12T07:30:42.455Z: Executing SQL for database: enig_giftcard
+2025-08-12T07:30:42.460Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+DROP TABLE IF EXISTS `giftcard`;
+CREATE TABLE IF NOT EXISTS `giftca' at line 1
+2025-08-12T07:30:42.460Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+;
+;
+;
+;
+...
+2025-08-12T07:30:42.460Z: 
+============================================================
+2025-08-12T07:30:42.460Z: Deploying: Admin service database
+2025-08-12T07:30:42.461Z: Database: enig_giftcard_admin
+2025-08-12T07:30:42.461Z: File: enig_giftcard_admin.sql
+2025-08-12T07:30:42.461Z: ============================================================
+2025-08-12T07:30:42.461Z: Creating database: enig_giftcard_admin
+2025-08-12T07:30:42.462Z: ✓ Database 'enig_giftcard_admin' created/verified
+2025-08-12T07:30:42.462Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_admin.sql
+2025-08-12T07:30:42.464Z: Switched to database: enig_giftcard_admin
+2025-08-12T07:30:42.464Z: Executing SQL for database: enig_giftcard_admin
+2025-08-12T07:30:42.465Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_admin.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE IF NOT EXISTS `users` (' at line 1
+2025-08-12T07:30:42.465Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+;
+;
+;
+;
+...
+2025-08-12T07:30:42.465Z: 
+============================================================
+2025-08-12T07:30:42.465Z: Deploying: User service database
+2025-08-12T07:30:42.465Z: Database: enig_giftcard_user
+2025-08-12T07:30:42.465Z: File: enig_giftcard_user.sql
+2025-08-12T07:30:42.465Z: ============================================================
+2025-08-12T07:30:42.465Z: Creating database: enig_giftcard_user
+2025-08-12T07:30:42.467Z: ✓ Database 'enig_giftcard_user' created/verified
+2025-08-12T07:30:42.467Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_user.sql
+2025-08-12T07:30:42.468Z: Switched to database: enig_giftcard_user
+2025-08-12T07:30:42.468Z: Executing SQL for database: enig_giftcard_user
+2025-08-12T07:30:42.471Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_user.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `app_ratings` (
+  `id` int(11) NOT NULL,
+  `rating` int(1)' at line 1
+2025-08-12T07:30:42.471Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.471Z: 
+============================================================
+2025-08-12T07:30:42.471Z: Deploying: Merchant service database
+2025-08-12T07:30:42.471Z: Database: enig_giftcard_merchant
+2025-08-12T07:30:42.471Z: File: enig_giftcard_merchant.sql
+2025-08-12T07:30:42.471Z: ============================================================
+2025-08-12T07:30:42.472Z: Creating database: enig_giftcard_merchant
+2025-08-12T07:30:42.473Z: ✓ Database 'enig_giftcard_merchant' created/verified
+2025-08-12T07:30:42.474Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_merchant.sql
+2025-08-12T07:30:42.475Z: Switched to database: enig_giftcard_merchant
+2025-08-12T07:30:42.475Z: Executing SQL for database: enig_giftcard_merchant
+2025-08-12T07:30:42.476Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_merchant.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `category` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255' at line 1
+2025-08-12T07:30:42.476Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.476Z: 
+============================================================
+2025-08-12T07:30:42.476Z: Deploying: Transaction service database
+2025-08-12T07:30:42.476Z: Database: enig_giftcard_transactions
+2025-08-12T07:30:42.476Z: File: enig_giftcard_transactions.sql
+2025-08-12T07:30:42.476Z: ============================================================
+2025-08-12T07:30:42.476Z: Creating database: enig_giftcard_transactions
+2025-08-12T07:30:42.479Z: ✓ Database 'enig_giftcard_transactions' created/verified
+2025-08-12T07:30:42.479Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_transactions.sql
+2025-08-12T07:30:42.481Z: Switched to database: enig_giftcard_transactions
+2025-08-12T07:30:42.481Z: Executing SQL for database: enig_giftcard_transactions
+2025-08-12T07:30:42.482Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_transactions.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `transaction` (
+  `id` int(11) NOT NULL,
+  `sender_mobile`' at line 1
+2025-08-12T07:30:42.482Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.482Z: 
+============================================================
+2025-08-12T07:30:42.482Z: Deploying: Notification service database
+2025-08-12T07:30:42.482Z: Database: enig_giftcard_notifications
+2025-08-12T07:30:42.482Z: File: enig_giftcard_notifications.sql
+2025-08-12T07:30:42.483Z: ============================================================
+2025-08-12T07:30:42.483Z: Creating database: enig_giftcard_notifications
+2025-08-12T07:30:42.485Z: ✓ Database 'enig_giftcard_notifications' created/verified
+2025-08-12T07:30:42.485Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_notifications.sql
+2025-08-12T07:30:42.486Z: Switched to database: enig_giftcard_notifications
+2025-08-12T07:30:42.487Z: Executing SQL for database: enig_giftcard_notifications
+2025-08-12T07:30:42.488Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_notifications.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `notification` (
+  `id` int(11) NOT NULL,
+  `user_mobile` ' at line 1
+2025-08-12T07:30:42.488Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.488Z: 
+============================================================
+2025-08-12T07:30:42.488Z: Deploying: Complaint service database
+2025-08-12T07:30:42.489Z: Database: enig_giftcard_complaint
+2025-08-12T07:30:42.489Z: File: enig_giftcard_complaint.sql
+2025-08-12T07:30:42.489Z: ============================================================
+2025-08-12T07:30:42.489Z: Creating database: enig_giftcard_complaint
+2025-08-12T07:30:42.490Z: ✓ Database 'enig_giftcard_complaint' created/verified
+2025-08-12T07:30:42.490Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_complaint.sql
+2025-08-12T07:30:42.495Z: Switched to database: enig_giftcard_complaint
+2025-08-12T07:30:42.496Z: Executing SQL for database: enig_giftcard_complaint
+2025-08-12T07:30:42.498Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_complaint.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `complaint` (
+  `id` int(11) NOT NULL,
+  `user_mobile` var' at line 1
+2025-08-12T07:30:42.498Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.499Z: 
+============================================================
+2025-08-12T07:30:42.499Z: Deploying: Log service database
+2025-08-12T07:30:42.499Z: Database: enig_giftcard_logs
+2025-08-12T07:30:42.499Z: File: enig_giftcard_logs.sql
+2025-08-12T07:30:42.500Z: ============================================================
+2025-08-12T07:30:42.500Z: Creating database: enig_giftcard_logs
+2025-08-12T07:30:42.502Z: ✓ Database 'enig_giftcard_logs' created/verified
+2025-08-12T07:30:42.502Z: Reading SQL file: C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_logs.sql
+2025-08-12T07:30:42.505Z: Switched to database: enig_giftcard_logs
+2025-08-12T07:30:42.506Z: Executing SQL for database: enig_giftcard_logs
+2025-08-12T07:30:42.508Z: ✗ Failed to execute SQL file 'C:\Users\sahan\Desktop\gift-card-app\backend\Database\enig_giftcard_logs.sql': You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';
+;
+;
+;
+
+CREATE TABLE `log` (
+  `id` int(11) NOT NULL,
+  `service` varchar(255) ' at line 1
+2025-08-12T07:30:42.508Z: SQL Error near: SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+;
+;
+;
+;
+
+CREAT...
+2025-08-12T07:30:42.508Z: 
+============================================================
+2025-08-12T07:30:42.508Z: 🎯 DEPLOYMENT SUMMARY
+2025-08-12T07:30:42.509Z: ============================================================
+2025-08-12T07:30:42.509Z: ✓ Successful deployments: 0
+2025-08-12T07:30:42.509Z: ✗ Failed deployments: 8
+2025-08-12T07:30:42.509Z: Failed databases: enig_giftcard, enig_giftcard_admin, enig_giftcard_user, enig_giftcard_merchant, enig_giftcard_transactions, enig_giftcard_notifications, enig_giftcard_complaint, enig_giftcard_logs
+2025-08-12T07:30:42.509Z: Total databases processed: 8
+2025-08-12T07:30:42.509Z: ============================================================
